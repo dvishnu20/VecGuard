@@ -1,0 +1,36 @@
+# FAISS index families and exact parameters
+indexes:
+  FlatIP:
+    type: "FlatIP"
+    metric: "inner_product"
+    use_idmap: true
+    supports_remove_ids: true
+
+  HNSW:
+    type: "HNSW"
+    metric: "inner_product"
+    M: 32
+    efConstruction: 200
+    efSearch: 64
+    use_external_id_map: true
+    supports_remove_ids: false
+
+  IVF-Flat:
+    type: "IVF-Flat"
+    metric: "inner_product"
+    nlist_max: 256
+    nlist_min: 8
+    nlist_sqrt_factor: 4.0
+    nprobe: 16
+    supports_remove_ids: true
+
+  IVF-PQ:
+    type: "IVF-PQ"
+    metric: "inner_product"
+    nlist_max: 256
+    nlist_min: 8
+    nlist_sqrt_factor: 4.0
+    m_sub: 32
+    nbits: 8
+    nprobe: 16
+    supports_remove_ids: false

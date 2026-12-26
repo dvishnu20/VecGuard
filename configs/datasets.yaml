@@ -1,0 +1,54 @@
+# BEIR datasets, leakage-free splits, and random seeds
+seeds: [42, 123, 2026]
+default_seed: 42
+
+encoders:
+  primary:
+    name: "bge"
+    model_id: "BAAI/bge-base-en-v1.5"
+    dim: 768
+    batch_size: 128
+    normalize: true
+    query_instruction: "Represent this sentence for searching relevant passages: "
+  secondary:
+    name: "contriever"
+    model_id: "facebook/contriever"
+    dim: 768
+    batch_size: 128
+    normalize: true
+    query_instruction: ""
+
+datasets:
+  scifact:
+    beir_name: "scifact"
+    role: "victim_fast"
+    max_corpus: null
+    max_queries: 300
+  fiqa:
+    beir_name: "fiqa"
+    role: "victim_medium"
+    max_corpus: null
+    max_queries: 648
+  hotpotqa:
+    beir_name: "hotpotqa"
+    role: "victim_flagship"
+    max_corpus: 100000
+    max_queries: 3000
+  nfcorpus:
+    beir_name: "nfcorpus"
+    role: "surrogate_source"
+    max_corpus: null
+    max_queries: 323
+
+splits:
+  corpus:
+    base_clean: 0.85       # D_base: base clean index
+    cal_clean: 0.05        # D_cal: held-out clean validation docs to freeze L1 theta_adm
+    stream_clean: 0.05     # D_stream: legitimate online document uploads
+    niche_benign: 0.05     # D_niche: location-matched tight clusters (10 real same-topic docs)
+  niche_cluster_size: 10
+  queries:
+    sentinel_bank: 0.20    # Q_sent (capped at M=500)
+    cal_stream: 0.20       # Q_cal (used only to calibrate Layer 2 tau_flag)
+    eval_test: 0.60        # Q_test (strictly held-out evaluation stream)
+  max_sentinels: 500

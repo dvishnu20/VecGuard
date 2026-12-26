@@ -1,0 +1,43 @@
+# VecGuard 3-layer middleware configuration
+layer1:
+  enabled: true
+  k_sentinel: 10
+  max_sentinels: 500
+  target_fpr: 0.01
+  probation_window_queries: 200
+
+layer2:
+  enabled: true
+  k: 10
+  candidate_multiplier: 3        # Top-3k retrieval pool
+  n_clusters: 32                 # MiniBatchKMeans K=32
+  decay_gamma: 0.995             # Sliding-window exponential decay
+  target_fpr: 0.01
+  tau_hub_offset: 1.5            # Sigmoid center offset over MAD z-score
+  cone_sim_threshold: 0.65       # tau_sim for tight & wide cones (covers delta=0.55)
+  demand_surge_baseline_floor: 0.05
+  dampening_lambda: 0.8          # Signal 2A hub dampening strength
+  dampening_lambda_cone: 0.65    # Signal 2B off-axis cone dampening strength
+  csls_k: 10
+  eps: 1.0e-12
+
+layer3:
+  enabled: true
+  model_name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  tau_warn: 0.35
+  tau_block: 0.85
+  tau_ce: -2.5                   # Calibrated at 1% false-drop rate on clean positive pairs
+  max_borderline_per_query: 10
+  batch_size: 16
+
+calibration:
+  fpr_levels: [0.01, 0.05]
+  default_fpr: 0.01
+
+rag:
+  top_k: 5
+  model_id: "Qwen/Qwen2.5-7B-Instruct"
+  ollama_model: "qwen2.5:3b"
+  temperature: 0.0
+  max_new_tokens: 192
+  eval_sample_size: 200
